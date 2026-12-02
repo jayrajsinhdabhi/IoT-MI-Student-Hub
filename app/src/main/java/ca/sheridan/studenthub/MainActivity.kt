@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
         ui = ActivityMainBinding.inflate(layoutInflater)
         setContentView(ui.root)
         ui.tax.setOnClickListener { startActivity(Intent(this, TaxCalculatorActivity::class.java)) }
+        ui.weather.setOnClickListener { startActivity(Intent(this, CampusWeatherActivity::class.java)) }
         ui.gpa.setOnClickListener { startActivity(Intent(this, GpaCalculatorActivity::class.java)) }
         ui.courses.setOnClickListener { startActivity(Intent(this, CoursesActivity::class.java)) }
         ui.profile.setOnClickListener { openProfile() }

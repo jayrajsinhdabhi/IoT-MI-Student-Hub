@@ -1,0 +1,20 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <RadioGroup android:id="@+id/campuses" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/trafalgar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Trafalgar · Oakville" />
+            <RadioButton android:id="@+id/davis" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Davis · Brampton" />
+            <RadioButton android:id="@+id/hmc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hazel McCallion · Mississauga" />
+        </RadioGroup>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
+        <LinearLayout android:id="@+id/details" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingTop="16dp" android:visibility="gone">
+            <TextView android:id="@+id/temperature" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="36sp" />
+            <TextView android:id="@+id/feelsLike" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" />
+            <ImageView android:id="@+id/icon" android:layout_width="80dp" android:layout_height="80dp" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/description" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" />
+        </LinearLayout>
+        <Button android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Refresh weather" />
+    </LinearLayout>
+</ScrollView>
