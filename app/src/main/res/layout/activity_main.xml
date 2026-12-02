@@ -5,6 +5,7 @@
         <Button android:id="@+id/profile" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Student profile"  />
         <Button android:id="@+id/courses" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Program courses" />
         <Button android:id="@+id/gpa" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Grades and GPA" />
+        <Button android:id="@+id/tax" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ontario tax calculator" />
         <TextView android:id="@+id/linksTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Quick campus links" android:layout_marginTop="24dp" android:textSize="20sp" />
         <Button android:id="@+id/studentCentre" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="myStudent Centre"  />
         <Button android:id="@+id/slate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SLATE"  />

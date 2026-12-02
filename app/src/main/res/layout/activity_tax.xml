@@ -1,0 +1,25 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/year" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ontario · 2026 annual estimate" android:textSize="17sp" android:paddingTop="10dp" />
+        <TextView android:id="@+id/scope" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Single Ontario resident, full-year CPP eligibility, employment income only. Assumes no dependants or pension adjustment. Excludes refundable benefits." android:textSize="17sp" android:paddingTop="10dp" />
+        <EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Profile name" android:inputType="textPersonName" android:singleLine="true" />
+        <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save profile" />
+        <Button android:id="@+id/load" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Load profile" />
+        <Button android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Refresh saved profile" />
+        <Button android:id="@+id/delete" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delete saved profile" />
+        <EditText android:id="@+id/income" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Gross annual employment income ($)" android:inputType="numberDecimal" android:singleLine="true" />
+        <CheckBox android:id="@+id/hourly" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Calculate income from hourly work" />
+        <EditText android:id="@+id/wage" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Hourly wage ($)" android:inputType="numberDecimal" android:singleLine="true" />
+        <EditText android:id="@+id/hours" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Hours per week" android:inputType="numberDecimal" android:singleLine="true" />
+        <EditText android:id="@+id/weeks" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Weeks worked" android:inputType="numberDecimal" android:singleLine="true" />
+        <EditText android:id="@+id/tuition" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Eligible 2026 tuition on T2202 ($)" android:inputType="numberDecimal" android:singleLine="true" />
+        <EditText android:id="@+id/federalPrior" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Unused federal tuition amount from CRA ($)" android:inputType="numberDecimal" android:singleLine="true" />
+        <EditText android:id="@+id/ontarioPrior" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Eligible legacy Ontario tuition amount ($)" android:inputType="numberDecimal" android:singleLine="true" />
+        <EditText android:id="@+id/rrsp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="RRSP deduction within your CRA limit ($)" android:inputType="numberDecimal" android:singleLine="true" />
+        <CheckBox android:id="@+id/classroom" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Course exercise: deduct all CPP and EI from income" />
+        <TextView android:id="@+id/multiplier" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="What-if income · 100%" android:textSize="17sp" android:paddingTop="10dp" />
+        <com.google.android.material.slider.Slider android:id="@+id/slider" android:layout_width="match_parent" android:layout_height="wrap_content" android:valueFrom="10" android:valueTo="200" android:stepSize="1" android:value="100" android:contentDescription="Income percentage" />
+        <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="17sp" android:paddingTop="10dp" />
+        <Button android:id="@+id/resources" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tax resources" />
+    </LinearLayout>
+</ScrollView>
