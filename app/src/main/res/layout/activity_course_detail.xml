@@ -1,0 +1,12 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/courseCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#00547B" />
+    <TextView android:id="@+id/courseTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="21sp" android:textColor="#132F40" android:textStyle="bold"/>
+    <TextView android:id="@+id/standing" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="#374F5C" />
+    <TextView android:id="@+id/description" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="17sp" android:textColor="#132F40" android:layout_marginTop="16dp"/>
+    <TextView android:id="@+id/prereqLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="19sp" android:textColor="#132F40" android:text="Prerequisites" android:textStyle="bold" android:layout_marginTop="18dp"/>
+    <TextView android:id="@+id/prerequisites" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="17sp" android:textColor="#374F5C" />
+    <Button android:id="@+id/outline" android:text="Official course outline" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <Button android:id="@+id/program" android:text="Sheridan program page" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>
+</ScrollView>

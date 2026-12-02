@@ -29,6 +29,7 @@ class MainActivity : ComponentActivity() {
         needsProfile = savedInstanceState?.getBoolean("needsProfile") ?: true
         ui = ActivityMainBinding.inflate(layoutInflater)
         setContentView(ui.root)
+        ui.courses.setOnClickListener { startActivity(Intent(this, CoursesActivity::class.java)) }
         ui.profile.setOnClickListener { openProfile() }
         ui.studentCentre.setOnClickListener { openPage("https://campus.sheridancollege.ca/") }
         ui.slate.setOnClickListener { openPage("https://slate.sheridancollege.ca/") }
