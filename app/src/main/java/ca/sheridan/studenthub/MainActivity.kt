@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 class MainActivity : ComponentActivity() {
+    private val students by lazy { StudentDataStoreManager(this) }
     private lateinit var ui: ActivityMainBinding
     private var needsProfile = true
     private var editing = false
@@ -48,9 +49,9 @@ class MainActivity : ComponentActivity() {
 
     private fun loadProfile() = lifecycleScope.launch {
         try {
-            val profile = profileStore.data.first()
-            val name = profile[studentNameKey]
-            val semester = profile[semesterKey]
+            val profile = students.profile.first()
+            val name = profile.name
+            val semester = profile.semester
             needsProfile = name.isNullOrBlank() || semester == null
             if (needsProfile) openProfile()
             else {

@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:label="IoT-MI Student Hub" android:theme="@android:style/Theme.Material.Light">
+    <application android:label="IoT-MI Student Hub" android:theme="@style/Theme.MaterialComponents.Light">
         <activity android:name=".TaxCalculatorActivity" android:theme="@style/Theme.MaterialComponents.Light" android:label="Ontario tax calculator" android:exported="false" />
         <activity android:name=".GpaCalculatorActivity" android:label="Grades and GPA" android:exported="false" />
         <activity android:name=".CampusWeatherActivity" android:label="Campus weather" android:exported="false" />

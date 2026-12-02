@@ -22,9 +22,13 @@ interface CampusWeatherApi {
     ): CurrentWeather
 }
 
-val campusWeatherApi: CampusWeatherApi by lazy {
-    val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
-    Retrofit.Builder().baseUrl("https://api.openweathermap.org/")
-        .addConverterFactory(MoshiConverterFactory.create(moshi))
-        .build().create(CampusWeatherApi::class.java)
+object WeatherAPIAccess {
+    suspend fun current(latitude: Double, longitude: Double, key: String) = api.current(latitude, longitude, key)
+
+    private val api: CampusWeatherApi by lazy {
+        val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
+        Retrofit.Builder().baseUrl("https://api.openweathermap.org/")
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
+            .build().create(CampusWeatherApi::class.java)
+    }
 }

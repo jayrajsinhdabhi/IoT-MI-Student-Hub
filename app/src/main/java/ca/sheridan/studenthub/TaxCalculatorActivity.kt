@@ -10,8 +10,6 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.core.widget.doAfterTextChanged
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.lifecycleScope
 import ca.sheridan.studenthub.databinding.ActivityTaxBinding
 import java.io.IOException
@@ -22,8 +20,8 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 class TaxCalculatorActivity : ComponentActivity() {
+    private val students by lazy { StudentDataStoreManager(this) }
     private lateinit var ui: ActivityTaxBinding
-    private val profilesKey = stringPreferencesKey("ontario_tax_profiles_2026")
     private val calculator = TaxCalculator()
     private val currency = NumberFormat.getCurrencyInstance(Locale.CANADA)
     private lateinit var fields: Map<String, EditText>
@@ -133,7 +131,7 @@ class TaxCalculatorActivity : ComponentActivity() {
 
     private fun withProfiles(action: (JSONObject) -> Unit) {
         lifecycleScope.launch {
-            try { action(JSONObject(profileStore.data.first()[profilesKey] ?: "{}")) }
+            try { action(students.taxProfiles()) }
             catch (e: IOException) { message("Could not read saved profiles") }
         }
     }
@@ -167,11 +165,7 @@ class TaxCalculatorActivity : ComponentActivity() {
     private fun write(name: String, profile: JSONObject?) {
         lifecycleScope.launch {
             try {
-                profileStore.edit { prefs ->
-                    val profiles = JSONObject(prefs[profilesKey] ?: "{}")
-                    if (profile == null) profiles.remove(name) else profiles.put(name, profile)
-                    prefs[profilesKey] = profiles.toString()
-                }
+                students.writeTaxProfile(name, profile)
                 if (profile == null) {
                     loaded = null
                     ui.name.text.clear()

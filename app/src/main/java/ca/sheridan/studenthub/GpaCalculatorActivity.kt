@@ -8,7 +8,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.datastore.preferences.core.edit
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.lifecycleScope
 import ca.sheridan.studenthub.databinding.ActivityGpaBinding
 import java.io.IOException
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 class GpaCalculatorActivity : ComponentActivity() {
+    private val students by lazy { StudentDataStoreManager(this) }
     private lateinit var ui: ActivityGpaBinding
     private var editingId: String? = null
 
@@ -32,7 +34,7 @@ class GpaCalculatorActivity : ComponentActivity() {
             val degree = ui.degree.isChecked
             lifecycleScope.launch {
                 try {
-                    profileStore.edit { it[degreeKey] = degree }
+                    students.setDegree(degree)
                 } catch (error: IOException) {
                     ui.degree.isChecked = !degree
                     showError()
@@ -41,14 +43,16 @@ class GpaCalculatorActivity : ComponentActivity() {
         }
         lifecycleScope.launch {
             try {
-                profileStore.data.collect { preferences ->
-                    val degree = preferences[degreeKey] ?: false
-                    val records = readGrades(preferences[gradeKey])
-                    ui.degree.isChecked = degree
-                    val gpa = calculateGpa(records)
-                    ui.summary.text = if (gpa == null) "GPA pending · No graded credits"
-                        else "GPA $gpa / 4.00\n${standing(gpa, degree)}"
-                    renderRecords(records)
+                repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    students.grades.collect { book ->
+                        val degree = book.degree
+                        val records = book.records
+                        ui.degree.isChecked = degree
+                        val gpa = GpaCalculator.calculateGpa(records)
+                        ui.summary.text = if (gpa == null) "GPA pending · No graded credits"
+                            else "GPA $gpa / 4.00\n${GpaCalculator.standing(gpa, degree)}"
+                        renderRecords(records)
+                    }
                 }
             } catch (error: IOException) { showError() }
         }
@@ -66,7 +70,7 @@ class GpaCalculatorActivity : ComponentActivity() {
         val pending = ui.pending.isChecked
         if (code.isBlank()) { ui.code.error = "Enter a course code"; return }
         if (credits == null || credits.signum() <= 0) { ui.credits.error = "Enter credits above zero"; return }
-        if (!(pending && mark.isBlank()) && !validMark(mark)) {
+        if (!(pending && mark.isBlank()) && !GpaCalculator.validMark(mark)) {
             ui.mark.error = "Enter 0–100 or a Sheridan grade such as A-"
             return
         }
@@ -75,12 +79,7 @@ class GpaCalculatorActivity : ComponentActivity() {
         ui.save.isEnabled = false
         lifecycleScope.launch {
             try {
-                profileStore.edit {
-                    val records = readGrades(it[gradeKey])
-                    val index = records.indexOfFirst { row -> row.id == id }
-                    if (index >= 0) records[index] = grade else records.add(grade)
-                    it[gradeKey] = encodeGrades(records)
-                }
+                students.saveGrade(grade)
                 clearForm()
             } catch (error: IOException) { showError() }
             finally { ui.save.isEnabled = true }
@@ -123,9 +122,7 @@ class GpaCalculatorActivity : ComponentActivity() {
             .setNegativeButton("Cancel", null).setPositiveButton("Delete") { _, _ ->
                 lifecycleScope.launch {
                     try {
-                        profileStore.edit {
-                            it[gradeKey] = encodeGrades(readGrades(it[gradeKey]).filterNot { row -> row.id == grade.id })
-                        }
+                        students.deleteGrade(grade.id)
                         if (editingId == grade.id) clearForm()
                     } catch (error: IOException) { showError() }
                 }

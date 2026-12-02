@@ -49,7 +49,7 @@ class CampusWeatherActivity : ComponentActivity() {
         ui.status.text = "Loading current weather…"
         request = lifecycleScope.launch {
             try {
-                val forecast = campusWeatherApi.current(lat, lon, BuildConfig.OPENWEATHER_API_KEY)
+                val forecast = WeatherAPIAccess.current(lat, lon, BuildConfig.OPENWEATHER_API_KEY)
                 val condition = forecast.weather.firstOrNull()
                 ui.temperature.text = String.format(Locale.CANADA, "%.1f °C", forecast.main.temp)
                 ui.feelsLike.text = String.format(Locale.CANADA, "Feels like %.1f °C", forecast.main.feelsLike)

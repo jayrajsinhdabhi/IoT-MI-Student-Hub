@@ -3,7 +3,6 @@ package ca.sheridan.studenthub
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.lifecycleScope
 import ca.sheridan.studenthub.databinding.ActivityProfileBinding
 import kotlinx.coroutines.flow.first
@@ -11,6 +10,7 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 class ProfileActivity : ComponentActivity() {
+    private val students by lazy { StudentDataStoreManager(this) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val ui = ActivityProfileBinding.inflate(layoutInflater)
@@ -21,9 +21,9 @@ class ProfileActivity : ComponentActivity() {
             ui.save.isEnabled = false
             lifecycleScope.launch {
                 try {
-                    val profile = profileStore.data.first()
-                    ui.name.setText(profile[studentNameKey].orEmpty())
-                    ui.semester.setText(profile[semesterKey]?.toString().orEmpty())
+                    val profile = students.profile.first()
+                    ui.name.setText(profile.name.orEmpty())
+                    ui.semester.setText(profile.semester?.toString().orEmpty())
                 } catch (error: IOException) {
                     Toast.makeText(this@ProfileActivity, "Could not load profile", Toast.LENGTH_SHORT).show()
                 } finally {
@@ -47,10 +47,7 @@ class ProfileActivity : ComponentActivity() {
             ui.save.isEnabled = false
             lifecycleScope.launch {
                 try {
-                    profileStore.edit {
-                        it[studentNameKey] = name
-                        it[semesterKey] = semester
-                    }
+                    students.saveProfile(name, semester)
                     setResult(RESULT_OK)
                     finish()
                 } catch (error: IOException) {
