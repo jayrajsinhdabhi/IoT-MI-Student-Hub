@@ -1,0 +1,15 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <CheckBox android:id="@+id/degree" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Degree program (unchecked = diploma)" />
+        <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="23sp" android:textStyle="bold" android:accessibilityLiveRegion="polite" />
+        <TextView android:id="@+id/formTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Add course attempt" android:textSize="19sp" android:layout_marginTop="16dp" />
+        <EditText android:id="@+id/code" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Course code (e.g. ENGI35749)" android:singleLine="true" android:inputType="textCapCharacters" />
+        <EditText android:id="@+id/credits" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Course credits" android:singleLine="true" android:inputType="numberDecimal" />
+        <EditText android:id="@+id/mark" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Percentage or letter grade" android:singleLine="true" android:inputType="textCapCharacters" />
+        <CheckBox android:id="@+id/pending" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="In progress (excluded from GPA)" />
+        <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save attempt" />
+        <Button android:id="@+id/cancel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cancel edit" android:visibility="gone" />
+        <TextView android:id="@+id/heading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Saved attempts" android:textSize="19sp" android:layout_marginTop="16dp" />
+        <LinearLayout android:id="@+id/records" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

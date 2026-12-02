@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:label="IoT-MI Student Hub" android:theme="@android:style/Theme.Material.Light">
+        <activity android:name=".GpaCalculatorActivity" android:label="Grades and GPA" android:exported="false" />
         <activity android:name=".CoursesActivity" android:label="Program courses" android:exported="false" />
         <activity android:name=".CourseDetailActivity" android:label="Course details" android:exported="false" />
         <activity android:name=".ProfileActivity" android:exported="false" android:label="Student profile" />
